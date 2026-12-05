@@ -1,11 +1,9 @@
 import { defineApp } from "kitshn";
 
-// kitshn 2 (https://kit.yarden-zamir.com): a public Compose app on a machine labelled "docker".
-// Stremio fetches the addon without a login, so the card starts in Everyone.
+// kitshn v3: a public Compose app on a machine labelled "docker".
+// Stremio fetches the addon without a login, so the card is public. Pull request previews stay private.
 export default defineApp({
-  compose: { runsOn: ["docker"] },
-  deploy: [
-    { on: "push", branch: "main", name: "prod", address: "stremio-subtitles.yarden-zamir.com", startsIn: "Everyone" },
-    { on: "pull_request", name: "pr-{pr}", ephemeral: true },
-  ],
+  compose: { file: "compose.yaml", hostname: "stremio-subtitles.yarden-zamir.com", runsOn: ["docker"] },
+  public: true,
+  previews: { hostname: "stremio-subtitle-translator-pr-{pr}.yarden-zamir.com" },
 });
