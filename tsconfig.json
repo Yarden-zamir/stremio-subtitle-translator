@@ -27,6 +27,6 @@
     "noUnusedParameters": false,
     "noPropertyAccessFromIndexSignature": false
   },
-  // kitshn reads this file as data and never runs it (K-803). The "kitshn" package is not a dependency.
-  "exclude": ["kitshn.config.ts", "node_modules"]
+  // kitshn evaluates this file with its own in-memory "kitshn" module (K-803), not a package dependency.
+  "exclude": ["kitshn.recipe.ts", "node_modules"]
 }
