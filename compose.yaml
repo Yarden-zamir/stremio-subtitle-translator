@@ -1,4 +1,4 @@
-# The kitshn deploy (https://kit.yarden-zamir.com). For local Docker with LibreTranslate, see compose.local.yaml.
+# The kitshn deploy (https://kitshn.yarden-zamir.com). For local Docker with LibreTranslate, see compose.local.yaml.
 #
 # The app is public, so these limits keep a traffic spike inside the container:
 # at worst the container slows down or restarts, and the machine and its other apps keep running.
