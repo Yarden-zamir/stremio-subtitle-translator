@@ -1,6 +1,6 @@
 # Subtitle translator for Stremio
 
-![kitshn](https://kit.yarden-zamir.com/public/badges/Yarden-zamir/stremio-subtitle-translator.svg)
+![kitshn](https://kitshn.yarden-zamir.com/public/badges/Yarden-zamir/stremio-subtitle-translator.svg)
 
 A Stremio subtitle addon. It finds the English subtitle that Stremio would pick for a video and translates it to your language.
 
@@ -51,7 +51,7 @@ Stremio accepts addons over HTTP only on `localhost`. To use the addon on a TV o
 
 ## Deploy
 
-[kitshn](https://kit.yarden-zamir.com) deploys each push to `main` from [`compose.yaml`](compose.yaml) to a machine labelled `docker`, at https://stremio-subtitles.yarden-zamir.com. The server listens on the Unix socket in `UNIX_SOCKET`.
+[kitshn](https://kitshn.yarden-zamir.com) deploys each push to `main` from [`compose.yaml`](compose.yaml) to a machine labelled `docker`, at https://stremio-subtitles.yarden-zamir.com. The server listens on the Unix socket in `UNIX_SOCKET`.
 
 The address is public, so `compose.yaml` limits the container. At worst a traffic spike slows the addon down or restarts it. The machine and its other apps keep running.
 
