@@ -65,6 +65,19 @@ The address is public, so `compose.yaml` limits the container. At worst a traffi
 | Logs | 3 files of 10 MB |
 | Remembered subtitle links | 10,000, oldest first out |
 
+## Kitshn Actions
+
+Replace `<card-id>` with the addon card ID. These manual checks run in the `app` container.
+
+| Command | Access | Result |
+| --- | --- | --- |
+| `kitshn do <card-id> health` | `use` | Checks the manifest over the Unix socket, including subtitle support, configuration flags and CORS. |
+| `kitshn do <card-id> diagnose target=configure` | `control` | Checks that the install page responds with its install button. |
+| `kitshn do <card-id> diagnose target=cache` | `control` | Reports available bytes and capacity on the cache filesystem. Fails if it is full. |
+
+The checks never request a translation or call a provider. A pass confirms local service behavior only.
+The public deployment keeps the cache on tmpfs and subtitle links in memory. The recipe has no backup hook.
+
 ## Commands
 
 | Command | Action |

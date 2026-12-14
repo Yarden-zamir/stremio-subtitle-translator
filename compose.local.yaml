@@ -3,7 +3,9 @@ services:
   addon:
     build: .
     ports: ["7000:7000"]
-    env_file: { path: .env, required: false }
+    env_file:
+      - path: .env
+        required: false
     environment:
       LIBRETRANSLATE_URL: http://libretranslate:5000
     volumes: ["cache:/data"]
